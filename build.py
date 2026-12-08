@@ -303,7 +303,7 @@ ICONS = {
  "send": '<svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  "chat": '<svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 4h12v9H8l-4 3V4z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',
 }
-DIV_ICON = {"EQL": "gear", "RED": "build", "CNG": "flame", "MIN": "pick", "SDI": "code"}
+DIV_ICON = {"EQL": "gear", "REM": "build", "CNG": "flame", "MIN": "pick", "SDI": "code"}
 A = ICONS["arrow"]
 
 
@@ -323,6 +323,15 @@ def head(title, desc, canon, extra=""):
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{SITE}/{canon}">
 <meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="{SITE}/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Honeytreat Global Services Limited">
+<meta name="twitter:image" content="{SITE}/assets/img/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -374,7 +383,7 @@ def nav(active=""):
       </div>
       <div class="mega__side">
         <p class="plate">Technology ecosystem</p>
-        <h3 class="h3" style="color:#fff">QwikCare and SurDrive</h3>
+        <p class="h3" style="color:#fff">QwikCare and SurDrive</p>
         <p>Two products built and operated in-house by our software division.</p>
         <a class="tlink" href="technology.html">See the ecosystem {A}</a>
       </div>
@@ -421,27 +430,32 @@ def footer():
   <div class="wrap">
     <div class="foot__top">
       <div>
-        <a class="brand" href="index.html" style="margin:0 0 1.25rem">
+        <a class="brand" href="index.html" style="margin:0 0 1.25rem" aria-label="Honeytreat Global Services Limited, home">
           {LOGO}<span class="brand__txt"><b style="color:#fff">HONEYTREAT</b><span>Global Services Ltd</span></span>
         </a>
         <p class="foot__addr">A diversified industrial and technology group building infrastructure, enabling industrial growth and shipping software across Nigeria and Africa.</p>
         <p class="foot__addr" style="margin-top:1.25rem">{ADDR}<br>
           <a href="mailto:{MAIL}">{MAIL}</a><br><a href="tel:{TEL.replace(' ','')}">{TEL}</a></p>
       </div>
-      <div><h4>Divisions</h4><div class="foot__l">{dl}</div></div>
-      <div><h4>Company</h4><div class="foot__l">
+      <div><h2>Divisions</h2><div class="foot__l">{dl}</div></div>
+      <div><h2>Company</h2><div class="foot__l">
         <a href="about.html">About us</a><a href="leadership.html">Leadership</a>
         <a href="governance.html">Corporate governance</a><a href="projects.html">Projects</a>
         <a href="careers.html">Careers</a><a href="insights.html">Insights &amp; news</a></div></div>
-      <div><h4>More</h4><div class="foot__l">
+      <div><h2>More</h2><div class="foot__l">
         <a href="technology.html">Technology &amp; innovation</a><a href="sustainability.html">Sustainability (ESG)</a>
         <a href="investors.html">Investor information</a><a href="contact.html">Contact</a>
         <a href="https://qwikcare.org" target="_blank" rel="noopener">QwikCare &#8599;</a>
         <a href="https://surdrive.org" target="_blank" rel="noopener">SurDrive &#8599;</a></div></div>
+      <div><h2>Group companies</h2><div class="foot__l">
+        <a href="https://honeytreatgrp.com" target="_blank" rel="noopener">Honeytreat Group &#8599;</a>
+        <a href="https://honeytreatacademy.com" target="_blank" rel="noopener">Honeytreat Trade Academy &#8599;</a>
+        <a href="https://honeytreatdigital.com" target="_blank" rel="noopener">Honeytreat Digital Solutions &#8599;</a>
+        <a href="https://samsonsoyebi.com" target="_blank" rel="noopener">Samson Soyebi Foundation &#8599;</a></div></div>
     </div>
     <div class="foot__b">
       <p>&copy; <span data-year>2026</span> Honeytreat Global Services Limited. All rights reserved.</p>
-      <nav aria-label="Legal"><a href="assets/docs/HGSL_Data_Privacy_Policy.pdf">Privacy policy</a><a href="#">Accessibility</a></nav>
+      <nav aria-label="Legal"><a href="privacy.html">Privacy policy</a><a href="accessibility.html">Accessibility</a></nav>
       <div class="soc">
         <a href="#" aria-label="Facebook"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M9.5 14V8.6h1.9l.3-2.2H9.5V5c0-.6.2-1.1 1.1-1.1h1.2V1.9c-.2 0-1-.1-1.8-.1-1.9 0-3.1 1.1-3.1 3.2v1.4H4.9v2.2H7V14h2.5z"/></svg></a>
         <a href="#" aria-label="Instagram"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="2.5" width="11" height="11" rx="3.2"/><circle cx="8" cy="8" r="2.6"/><circle cx="11.4" cy="4.6" r=".7" fill="currentColor" stroke="none"/></svg></a>
@@ -476,6 +490,7 @@ def chat():
 def tail():
     return """<script src="assets/js/hgsl.js"></script>
 <script src="assets/js/assistant.js"></script>
+<script src="assets/js/forms.js"></script>
 </body>
 </html>
 """
@@ -1078,7 +1093,7 @@ def page_careers():
         ("Site Manager, Aggregates", "MIN &middot; South-West", "Production, safety and community interface at an active quarry."),
         ("CNG Conversion Technician", "CNG &middot; Lagos", "Certified installation and post-conversion support for fleet customers."),
         ("Senior Software Engineer", "SDI &middot; Lagos / hybrid", "Product engineering on QwikCare or SurDrive, TypeScript across the stack."),
-        ("Development Manager", "RED &middot; Lagos", "Design coordination and delivery control on residential and industrial schemes."),
+        ("Development Manager", "REM &middot; Lagos", "Design coordination and delivery control on residential and industrial schemes."),
         ("Group Finance Analyst", "HGSL &middot; Lagos", "Division reporting, cost analysis and investment modelling."),
     ]
     rl = "".join(
@@ -1146,10 +1161,12 @@ def page_contact():
         f"""<section class="sec"><div class="wrap"><div class="split">
       <div class="rv"><p class="plate">Send an enquiry</p><h2 class="h2 mt-s">Pick the division and we will route it.</h2>
       <p class="lead mt-m">Enquiries go to the division lead who owns the work, not a general inbox.</p>
-      <form class="form mt-l" data-demo-form>
+      <form class="form mt-l" data-form>
+        <input class="sr" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="form__ok">Thank you. Your enquiry has been logged and the division lead will respond directly.</div>
+        <div class="form__err"></div>
         <div class="f2">
-          <div class="fld"><label for="c-name">Full name</label><input id="c-name" name="name" type="text" required></div>
+          <div class="fld"><label for="c-name">Full name</label><input id="c-name" name="fullName" type="text" required></div>
           <div class="fld"><label for="c-org">Organisation</label><input id="c-org" name="org" type="text"></div>
         </div>
         <div class="f2">
@@ -1158,10 +1175,15 @@ def page_contact():
         </div>
         <div class="fld"><label for="c-div">Division or enquiry type</label>
           <select id="c-div" name="division">{opts}<option>Partnership enquiry</option><option>Careers</option><option>Investor relations</option><option>Media</option></select></div>
+        <div class="f2">
+          <div class="fld"><label for="c-type">I am a</label><select id="c-type" name="contactType" required><option value="" selected disabled>Select one</option><option value="CLIENT">Client / external contact</option><option value="EMPLOYEE">Employee</option></select></div>
+          <div class="fld"><label for="c-reason">Reason for contacting us</label><select id="c-reason" name="reason" required><option value="" selected disabled>Select a reason</option><option value="NEW_BUSINESS">New business enquiry</option><option value="CLIENT_SUPPORT">Client support</option><option value="BILLING">Billing</option><option value="PARTNERSHIP">Partnership</option><option value="PRESS">Press / media</option><option value="HR_ADMIN_SUPPORT">HR / admin support</option><option value="FINANCE_REQUEST">Finance request</option><option value="INTERNAL_PROJECT">Internal project</option><option value="COMMS_PR">Communications / PR</option><option value="OTHER">Other</option></select></div>
+        </div>
         <div class="fld"><label for="c-msg">Scope, location and timing</label>
           <textarea id="c-msg" name="message" required placeholder="The more specific, the faster the response."></textarea></div>
+        <div class="consent"><input id="c-consent" name="consent" type="checkbox" value="yes" required><label for="c-consent">I agree that Honeytreat Global Services Limited may use the details I have given to respond to my enquiry, as set out in the <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>.</label></div>
         <div class="btn-row"><button class="btn btn--p" type="submit">Send enquiry {A}</button></div>
-        <p class="form__note">This demonstration form does not transmit data. Connect it to your mail handler or CRM endpoint before launch — see README.md.</p>
+        <p class="form__note">We typically respond within 24 hours.</p>
       </form></div>
       <div class="rv rv-d1"><p class="plate">Head office</p><div class="spec">
         <div class="spec__r"><div class="spec__k">Address</div><div class="spec__v">{ADDR}</div></div>
@@ -1194,6 +1216,7 @@ def page_404():
        "The link may be out of date, or the page may have moved. The five division pages and the group sections below cover everything on this site.",
        "#6C2BD9", "#1B0F3A")}
 <section class="sec"><div class="wrap">
+  <h2 class="sr">Our divisions</h2>
   <div class="cgrid cgrid--3">{"".join(f'<a class="card rv rv-d{i%4}" href="{d["slug"]}.html"><p class="plate">{d["code"]}</p><h3>{d["name"]}</h3><p>{d["short"]}</p></a>' for i, d in enumerate(DIVISIONS))}</div>
   <div class="btn-row mt-l"><a class="btn btn--p" href="index.html">Back to home {A}</a><a class="btn btn--g" href="contact.html">Contact us</a></div>
 </div></section>

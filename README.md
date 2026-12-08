@@ -64,7 +64,7 @@ gate it behind `prefers-reduced-motion` before launch.
 
 ## Before launch
 
-- [ ] **Wire the forms.** Contact and careers forms are marked `data-demo-form` and do not transmit. Point them at your mail handler or CRM, then remove the `.form__note` disclaimer.
+- [ ] **Verify the CRM contact form.** The contact form posts JSON to `https://api.honeytreatgroup.com/api/v1/contact-submissions`, including the required `fullName`, `contactType`, and `reason` fields. Confirm the CRM accepts the additional contact fields and allows browser requests from the website origin.
 - [ ] **Wire the assistant (optional).** `assets/js/assistant.js` ships as a self-contained intent router — it works offline with no key. For a live model, set `window.ASSISTANT.endpoint` to *your own server route* and have that route hold the key. Never put an API key in this file.
 - [ ] **Replace placeholder leadership names** in `LEADERS` with the real team and photos.
 - [ ] **Verify the stats.** Homepage and division counters carry indicative figures — confirm each against operational data before publishing, since they read as claims.
