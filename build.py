@@ -250,7 +250,7 @@ ESG = [
 ]
 
 LEADERS = [
-    ("Samson Soyebi", "Group Managing Director", "SS", "Sets group strategy and capital allocation across all five operating divisions, with direct oversight of investment decisions and governance."),
+    ("Samson Soyebi", "Group Managing Director and Chairman", "SS", "Sets group strategy and capital allocation across all five operating divisions, with direct oversight of investment decisions and governance."),
     ("Group Operations", "Chief Operating Officer", "OP", "Accountable for delivery across equipment leasing, real estate, CNG and mining — programme performance, safety and utilisation."),
     ("Digital Operations", "Head, Digital Operations", "DO", "Leads platform development, developer management and digital operations across the group's entities and product portfolio."),
     ("Finance and Risk", "Group Finance Director", "FR", "Financial control, treasury, tax compliance and enterprise risk management across the group structure."),
