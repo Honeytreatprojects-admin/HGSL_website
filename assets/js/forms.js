@@ -1,31 +1,17 @@
-/* HGSL — CRM contact form + careers apply modal. No dependencies. */
+/* HGSL — live forms (Formspree) + careers apply modal. No dependencies. */
 (function () {
   'use strict';
 
-  var ENDPOINT = 'https://api.honeytreatgroup.com/api/v1/contact-submissions';
+  var ENDPOINT = 'https://formspree.io/f/mvkgobpa';
   var $  = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
-  /* ---- 1. CRM contact submission ------------------------------------- */
+  /* ---- 1. Formspree submit ------------------------------------------- */
   function wireForm(form) {
     var ok  = $('.form__ok', form);
     var err = $('.form__err', form);
     var btn = $('[type=submit]', form);
     var btnHTML = btn ? btn.innerHTML : '';
-    var contactType = $('[name="contactType"]', form);
-    var reason = $('[name="reason"]', form);
-
-    /* The CRM rejects CLIENT_SUPPORT for EMPLOYEE contacts. */
-    if (contactType && reason) {
-      function syncReasonOptions() {
-        var clientSupport = $('option[value="CLIENT_SUPPORT"]', reason);
-        if (!clientSupport) return;
-        clientSupport.disabled = contactType.value === 'EMPLOYEE';
-        if (clientSupport.disabled && reason.value === 'CLIENT_SUPPORT') reason.value = '';
-      }
-      contactType.addEventListener('change', syncReasonOptions);
-      syncReasonOptions();
-    }
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -36,37 +22,14 @@
       if (err) err.classList.remove('on');
       if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
 
-      var values = new FormData(form);
-      /* Keep the spam trap local; it is not part of the CRM contract. */
-      if (values.get('_gotcha')) {
-        if (ok) { ok.classList.add('on'); ok.setAttribute('role', 'status'); }
-        form.reset();
-        form.dataset.busy = '0';
-        if (btn) { btn.disabled = false; btn.innerHTML = btnHTML; }
-        return;
-      }
-
       fetch(ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          fullName: values.get('fullName'),
-          organization: values.get('org'),
-          email: values.get('email'),
-          phone: values.get('tel'),
-          division: values.get('division'),
-          contactType: values.get('contactType'),
-          reason: values.get('reason'),
-          message: values.get('message')
-        })
+        body: new FormData(form),
+        headers: { Accept: 'application/json' }
       })
       .then(function (r) {
-        return r.text().then(function (body) {
-          var data = {};
-          try { data = body ? JSON.parse(body) : {}; } catch (_) {}
-          if (!r.ok) throw data;
-          return data;
-        });
+        if (r.ok) return {};
+        return r.json().then(function (d) { throw d; }, function () { throw {}; });
       })
       .then(function () {
         if (ok) { ok.classList.add('on'); ok.setAttribute('role', 'status'); }
@@ -76,8 +39,6 @@
         var msg = 'Sorry — that did not send. Please email contact@honeytreatglobal.com or call +234 807 158 4064.';
         if (d && d.errors && d.errors.length) {
           msg = d.errors.map(function (x) { return x.message; }).join(', ');
-        } else if (d && (d.message || d.error)) {
-          msg = d.message || d.error;
         }
         if (err) { err.textContent = msg; err.classList.add('on'); err.setAttribute('role', 'alert'); }
       })
