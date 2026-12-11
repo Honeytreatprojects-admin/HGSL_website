@@ -332,10 +332,8 @@ def head(title, desc, canon, extra=""):
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/hgsl.css">
+<link rel="preload" href="assets/fonts/inter-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/hgsl.min.css">
 {extra}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -488,9 +486,9 @@ def chat():
 
 
 def tail():
-    return """<script src="assets/js/hgsl.js"></script>
-<script src="assets/js/assistant.js"></script>
-<script src="assets/js/forms.js"></script>
+    return """<script src="assets/js/hgsl.min.js"></script>
+<script src="assets/js/assistant.min.js"></script>
+<script src="assets/js/forms.min.js"></script>
 </body>
 </html>
 """
@@ -1166,21 +1164,21 @@ def page_contact():
         <div class="form__ok">Thank you. Your enquiry has been logged and the division lead will respond directly.</div>
         <div class="form__err"></div>
         <div class="f2">
-          <div class="fld"><label for="c-name">Full name</label><input id="c-name" name="fullName" type="text" required></div>
-          <div class="fld"><label for="c-org">Organisation</label><input id="c-org" name="org" type="text"></div>
+          <div class="fld"><label for="c-name">Full name</label><input id="c-name" name="Full name" type="text" required></div>
+          <div class="fld"><label for="c-org">Organisation</label><input id="c-org" name="Organisation" type="text"></div>
         </div>
         <div class="f2">
           <div class="fld"><label for="c-mail">Email</label><input id="c-mail" name="email" type="email" required></div>
-          <div class="fld"><label for="c-tel">Phone</label><input id="c-tel" name="tel" type="tel" placeholder="+234"></div>
+          <div class="fld"><label for="c-tel">Phone</label><input id="c-tel" name="Phone" type="tel" placeholder="+234"></div>
         </div>
         <div class="fld"><label for="c-div">Division or enquiry type</label>
-          <select id="c-div" name="division">{opts}<option>Partnership enquiry</option><option>Careers</option><option>Investor relations</option><option>Media</option></select></div>
+          <select id="c-div" name="Division or enquiry type">{opts}<option>Partnership enquiry</option><option>Careers</option><option>Investor relations</option><option>Media</option></select></div>
         <div class="f2">
-          <div class="fld"><label for="c-type">I am a</label><select id="c-type" name="contactType" required><option value="" selected disabled>Select one</option><option value="CLIENT">Client / external contact</option><option value="EMPLOYEE">Employee</option></select></div>
-          <div class="fld"><label for="c-reason">Reason for contacting us</label><select id="c-reason" name="reason" required><option value="" selected disabled>Select a reason</option><option value="NEW_BUSINESS">New business enquiry</option><option value="CLIENT_SUPPORT">Client support</option><option value="BILLING">Billing</option><option value="PARTNERSHIP">Partnership</option><option value="PRESS">Press / media</option><option value="HR_ADMIN_SUPPORT">HR / admin support</option><option value="FINANCE_REQUEST">Finance request</option><option value="INTERNAL_PROJECT">Internal project</option><option value="COMMS_PR">Communications / PR</option><option value="OTHER">Other</option></select></div>
+          <div class="fld"><label for="c-type">I am a</label><select id="c-type" name="I am a" required><option value="" selected disabled>Select one</option><option value="Client / external contact">Client / external contact</option><option value="Employee">Employee</option></select></div>
+          <div class="fld"><label for="c-reason">Reason for contacting us</label><select id="c-reason" name="Reason for contacting us" required><option value="" selected disabled>Select a reason</option><option value="New business enquiry">New business enquiry</option><option value="Client support">Client support</option><option value="Billing">Billing</option><option value="Partnership">Partnership</option><option value="Press / media">Press / media</option><option value="HR / admin support">HR / admin support</option><option value="Finance request">Finance request</option><option value="Internal project">Internal project</option><option value="Communications / PR">Communications / PR</option><option value="Other">Other</option></select></div>
         </div>
         <div class="fld"><label for="c-msg">Scope, location and timing</label>
-          <textarea id="c-msg" name="message" required placeholder="The more specific, the faster the response."></textarea></div>
+          <textarea id="c-msg" name="Message" required placeholder="The more specific, the faster the response."></textarea></div>
         <div class="consent"><input id="c-consent" name="consent" type="checkbox" value="yes" required><label for="c-consent">I agree that Honeytreat Global Services Limited may use the details I have given to respond to my enquiry, as set out in the <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>.</label></div>
         <div class="btn-row"><button class="btn btn--p" type="submit">Send enquiry {A}</button></div>
         <p class="form__note">We typically respond within 24 hours.</p>
@@ -1237,7 +1235,7 @@ def main():
         shutil.rmtree(OUT)
     os.makedirs(os.path.join(OUT, "assets", "img"), exist_ok=True)
     here = os.path.dirname(os.path.abspath(__file__))
-    for sub in ("css", "js"):
+    for sub in ("css", "js", "fonts"):
         shutil.copytree(os.path.join(here, "assets", sub), os.path.join(OUT, "assets", sub))
 
     pages = [write("index.html", page_home()), write("divisions.html", page_divisions())]

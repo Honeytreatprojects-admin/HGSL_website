@@ -34,12 +34,16 @@ Edit, then `python3 build.py`. Adding a sixth division to `DIVISIONS` propagates
 nav, mega menu, homepage grid, divisions index, projects filter, footer and sitemap, and
 generates its page — that's the scalability requirement, handled structurally.
 
+## Minified CSS and JS
+
+Pages load `assets/css/hgsl.min.css` and `assets/js/*.min.js`. Edit the readable files (`hgsl.css`, `hgsl.js`, `forms.js`, `assistant.js`), then run `python3 minify.py` to regenerate the `.min` copies before committing. The script removes comments and whitespace only and checks the result matches the original token for token.
+
 ## Design system
 
 Tokens are at the top of `assets/css/hgsl.css`.
 
 - **Palette** — `#14101C` plum-ink, `#6C2BD9` brand violet, `#A78BFA` lift, `#F0A400` honey-amber, `#F7F5F9` paper. Each division also carries a two-colour field (`--fa` / `--fb`).
-- **Type** — Archivo (variable width, set expanded) for display, IBM Plex Sans for body, IBM Plex Mono for labels and data.
+- **Type** — Inter for display and body, IBM Plex Mono for labels and data. Both are self-hosted in `assets/fonts/` (latin + latin-ext, SIL Open Font License); no requests go to Google.
 - **Asset plate** — `.plate`, `.code`, `.spec` and the `EQL / RED / CNG / MIN / SDI` codes are one device, borrowed from the spec plate on leased equipment. Keep it consistent when adding sections.
 
 ## Adding real photography and video
