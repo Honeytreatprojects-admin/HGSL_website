@@ -39,7 +39,7 @@ generates its page — that's the scalability requirement, handled structurally.
 Tokens are at the top of `assets/css/hgsl.css`.
 
 - **Palette** — `#14101C` plum-ink, `#6C2BD9` brand violet, `#A78BFA` lift, `#F0A400` honey-amber, `#F7F5F9` paper. Each division also carries a two-colour field (`--fa` / `--fb`).
-- **Type** — Archivo (variable width, set expanded) for display, IBM Plex Sans for body, IBM Plex Mono for labels and data.
+- **Type** — Inter for display and body, IBM Plex Mono for labels and data. Both are self-hosted in `assets/fonts/` (latin + latin-ext, SIL Open Font License); no requests go to Google.
 - **Asset plate** — `.plate`, `.code`, `.spec` and the `EQL / RED / CNG / MIN / SDI` codes are one device, borrowed from the spec plate on leased equipment. Keep it consistent when adding sections.
 
 ## Adding real photography and video
