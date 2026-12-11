@@ -333,7 +333,7 @@ def head(title, desc, canon, extra=""):
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/inter-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/hgsl.css">
+<link rel="stylesheet" href="assets/css/hgsl.min.css">
 {extra}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -486,9 +486,9 @@ def chat():
 
 
 def tail():
-    return """<script src="assets/js/hgsl.js"></script>
-<script src="assets/js/assistant.js"></script>
-<script src="assets/js/forms.js"></script>
+    return """<script src="assets/js/hgsl.min.js"></script>
+<script src="assets/js/assistant.min.js"></script>
+<script src="assets/js/forms.min.js"></script>
 </body>
 </html>
 """
@@ -1235,7 +1235,7 @@ def main():
         shutil.rmtree(OUT)
     os.makedirs(os.path.join(OUT, "assets", "img"), exist_ok=True)
     here = os.path.dirname(os.path.abspath(__file__))
-    for sub in ("css", "js"):
+    for sub in ("css", "js", "fonts"):
         shutil.copytree(os.path.join(here, "assets", sub), os.path.join(OUT, "assets", sub))
 
     pages = [write("index.html", page_home()), write("divisions.html", page_divisions())]

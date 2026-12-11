@@ -34,6 +34,10 @@ Edit, then `python3 build.py`. Adding a sixth division to `DIVISIONS` propagates
 nav, mega menu, homepage grid, divisions index, projects filter, footer and sitemap, and
 generates its page — that's the scalability requirement, handled structurally.
 
+## Minified CSS and JS
+
+Pages load `assets/css/hgsl.min.css` and `assets/js/*.min.js`. Edit the readable files (`hgsl.css`, `hgsl.js`, `forms.js`, `assistant.js`), then run `python3 minify.py` to regenerate the `.min` copies before committing. The script removes comments and whitespace only and checks the result matches the original token for token.
+
 ## Design system
 
 Tokens are at the top of `assets/css/hgsl.css`.
